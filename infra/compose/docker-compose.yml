@@ -23,6 +23,8 @@ services:
         condition: service_healthy
     expose:
       - "8000"
+    ports:
+      - "127.0.0.1:8010:8000"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
@@ -47,19 +49,3 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
-
-  caddy:
-    image: caddy:2
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      DOMAIN: ${DOMAIN}
-    volumes:
-      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./data/caddy/data:/data
-      - ./data/caddy/config:/config
-    depends_on:
-      api:
-        condition: service_healthy
-    restart: unless-stopped
