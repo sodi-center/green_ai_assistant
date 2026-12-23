@@ -26,6 +26,14 @@ class MaxClient:
     def close(self) -> None:
         self._client.close()
 
+    def ensure_webhook_subscription(self, url: str, secret: str) -> None:
+        """Подписывает бота на вебхуки Max; повторный вызов идемпотентен."""
+        if not self._token:
+            raise RuntimeError("MAX_BOT_TOKEN is not configured")
+        response = self._client.post("/subscriptions", json={"url": url, "secret": secret})
+        response.raise_for_status()
+        logger.info("Подписка webhook Max подтверждена: %s", url)
+
     def send_text(
         self,
         chat_id: str,

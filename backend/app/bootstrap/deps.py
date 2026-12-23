@@ -44,6 +44,28 @@ def get_settings() -> Settings:
     return Settings()
 
 
+def ensure_max_subscription() -> None:
+    """Обеспечивает подписку бота на webhook Max по DOMAIN; идемпотентно."""
+    settings = get_settings()
+    if not (
+        settings.domain.strip()
+        and settings.max_bot_token.strip()
+        and settings.max_webhook_secret.strip()
+    ):
+        logger.warning(
+            "Подписка webhook Max пропущена: пустые DOMAIN, MAX_BOT_TOKEN или MAX_WEBHOOK_SECRET"
+        )
+        return
+    client = MaxClient(settings.max_bot_token)
+    try:
+        client.ensure_webhook_subscription(
+            f"https://{settings.domain.strip()}/webhook",
+            settings.max_webhook_secret,
+        )
+    finally:
+        client.close()
+
+
 def setup_runtime() -> None:
     global _chat_deps, _linking_deps, _pool, _max_client, _gigachat, _platform, _processed
     global _platform_reads, _mcp

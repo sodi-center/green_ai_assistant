@@ -69,3 +69,27 @@ def test_send_action_posts_typing_and_seen() -> None:
     assert first.args[0] == "/chats/42/actions"
     assert first.kwargs["json"] == {"action": "mark_seen"}
     assert second.kwargs["json"] == {"action": "typing_on"}
+
+
+def test_ensure_webhook_subscription_posts_url_and_secret() -> None:
+    response = Mock()
+    response.raise_for_status = Mock()
+    post = Mock(return_value=response)
+
+    _client_with_post(post).ensure_webhook_subscription(
+        "https://bot.example.pro/webhook", "secret-value"
+    )
+
+    post.assert_called_once()
+    args, kwargs = post.call_args
+    assert args[0] == "/subscriptions"
+    assert kwargs["json"] == {"url": "https://bot.example.pro/webhook", "secret": "secret-value"}
+
+
+def test_ensure_webhook_subscription_requires_token() -> None:
+    client = MaxClient("")
+    try:
+        client.ensure_webhook_subscription("https://bot.example.pro/webhook", "secret-value")
+    except RuntimeError:
+        return
+    raise AssertionError("RuntimeError not raised")

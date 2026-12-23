@@ -97,7 +97,7 @@ Payload `bot_started` (≤ 128 символов), один формат:
 
 Клиент HTTP к платформе, Max и GigaChat — долгоживущий keep-alive. PostgreSQL — пул соединений. На каждое сообщение логируются длительности стадий в миллисекундах без текста диалога и без секретов.
 
-Подписка webhook Max включает `message_created` и `bot_started`.
+Подписка webhook Max включает `message_created` и `bot_started`. Сервис сам обеспечивает подписку при старте: `POST /subscriptions` с URL `https://<DOMAIN>/webhook` и секретом из `MAX_WEBHOOK_SECRET`; повторный вызов идемпотентен. Без заданных `DOMAIN`, `MAX_BOT_TOKEN` или `MAX_WEBHOOK_SECRET` подписка пропускается с предупреждением; ошибка обращения к API Max не даёт сервису подняться.
 
 ## Webhook и Max
 

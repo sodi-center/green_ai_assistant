@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -6,12 +7,13 @@ from fastapi import FastAPI
 from app.api.routes import health
 from app.api.routes.mcp import handle_mcp
 from app.api.routes.webhook import handle_webhook
-from app.bootstrap.deps import setup_runtime, teardown_runtime
+from app.bootstrap.deps import ensure_max_subscription, setup_runtime, teardown_runtime
 
 
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     setup_runtime()
+    await asyncio.to_thread(ensure_max_subscription)
     yield
     teardown_runtime()
 

@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     max_bot_token: str = ""
     max_webhook_secret: str = ""
     max_bot_username: str = ""
+    domain: str = ""
     gigachat_credentials: str = ""
     database_url: str = ""
     platform_api_base: str = "https://green.ano-cst.ru"
