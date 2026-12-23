@@ -67,7 +67,7 @@
 
 ## Сервер и выкладка
 
-На сервере один VPS, Docker Compose и Caddy. Код лежит в `/opt/ai-assistant`.
+На сервере один VPS, Docker Compose и Caddy. Код, `.env` и данные лежат в `/opt/green_ai` (данные — в `/opt/green_ai/data`).
 
 На push в `main` workflow **Deploy** сначала запускает `bash verify/run.sh`, затем собирает образ и выкладывает его. Если проверка не прошла, сервер не обновляется.
 

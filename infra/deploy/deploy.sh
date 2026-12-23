@@ -4,7 +4,7 @@
 # Образ: переменная API_IMAGE или ghcr.io/${GHCR_OWNER}/ai-assistant-api:<sha>
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/opt/ai-assistant}"
+APP_DIR="${APP_DIR:-/opt/green_ai}"
 COMPOSE_FILE="${APP_DIR}/infra/compose/docker-compose.yml"
 ENV_FILE="${APP_DIR}/.env"
 

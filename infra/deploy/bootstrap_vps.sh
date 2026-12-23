@@ -2,7 +2,7 @@
 # Готовит чистый Ubuntu-сервер к выкладке бота. Запускать на машине от root.
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/opt/ai-assistant}"
+APP_DIR="${APP_DIR:-/opt/green_ai}"
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "Запустите скрипт от root." >&2
@@ -33,7 +33,7 @@ ufw allow 80/tcp
 ufw allow 443/tcp
 ufw --force enable
 
-mkdir -p "${APP_DIR}/infra"
+mkdir -p "${APP_DIR}/infra" "${APP_DIR}/data/postgres" "${APP_DIR}/data/caddy/data" "${APP_DIR}/data/caddy/config"
 chmod 0750 "${APP_DIR}"
 
 echo "Сервер подготовлен. Положите .env в ${APP_DIR}/.env и выкладывайте infra/deploy/deploy.sh"

@@ -139,7 +139,9 @@ API Max использует сертификаты НУЦ Минцифры. О�
 
 Один VPS с публичным IPv4, Docker и Docker Compose, открытые порты 22, 80 и 443. DNS A-запись имени хоста указывает на этот IP.
 
-Код на сервере — в `/opt/ai-assistant`. Образы собирает GitHub Actions и публикует в GHCR, тег — SHA коммита. Caddy в Compose получает сертификат Let's Encrypt и проксирует запросы на сервис бота.
+Код, `.env` и данные на сервере — в `/opt/green_ai`. Образы собирает GitHub Actions и публикует в GHCR, тег — SHA коммита. Caddy в Compose получает сертификат Let's Encrypt и проксирует запросы на сервис бота.
+
+Данные PostgreSQL и Caddy лежат в подкаталогах `/opt/green_ai/data` через bind mount, чтобы всё локальное хранение было в одном каталоге. Выкладка rsync эти подкаталоги не трогает (`--exclude data`).
 
 Скрипт `infra/deploy/bootstrap_vps.sh` готовит чистую машину: Docker, файрвол, каталог приложения. Скрипт `infra/deploy/deploy.sh` выкладывает указанный SHA.
 
