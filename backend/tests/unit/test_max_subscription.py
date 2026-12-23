@@ -1,5 +1,4 @@
 import pytest
-
 from app.bootstrap import deps
 from app.infrastructure.config.settings import Settings
 
